@@ -31,3 +31,16 @@ def leer_argumentos(texto):
 # TODO: ejecutar_tool(nombre, argumentos_json) -> dict con "ok" True/False
 #       (tool desconocida, JSON roto, datos invalidos o campos inventados -> ok False con el error)
 # TODO: responder(mensajes, llm) -> ChatSalida, con el bucle LLM -> tool -> LLM (maximo MAX_VUELTAS)
+
+def definir_tool() -> dict:
+    return {
+        "type": "function",
+        "function": {
+            "name": NOMBRE_TOOL,
+            "description": "Calcula el riesgo de impago de un prestamo.",
+            "parameters": PrestamoEntrada.model_json_schema(),
+        },
+    }
+
+def ejecutar_tool(nombre: str, argumentos_json: dict) -> dict:
+    
