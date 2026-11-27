@@ -39,14 +39,12 @@ def definir_tool() -> dict:
         },
     }
 
-def ejecutar_tool(nombre: str, argumentos_json: dict) -> dict:
+def ejecutar_tool(nombre: str, argumentos_json: str) -> dict:
     if nombre != NOMBRE_TOOL:
         return {
             "ok": False,
             "error": f"Herramienta desconocida: {nombre}",
         }
-
-    argumentos = leer_argumentos(argumentos_json)
 
     try:
         argumentos = leer_argumentos(argumentos_json)

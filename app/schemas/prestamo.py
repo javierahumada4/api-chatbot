@@ -3,6 +3,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 class PrestamoEntrada(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     edad: int = Field(ge=18, le=75)
     ingresos_mensuales: float = Field(gt=0)
     importe_prestamo: float = Field(gt=0)

@@ -26,7 +26,7 @@ def decidir(probabilidad: float) -> str:
 def predecir(entrada: PrestamoEntrada) -> PrediccionSalida:
     valores = [getattr(entrada, variable) for variable in VARIABLES]
 
-    probabilidad = float(model.predict_proba(valores)[0][1])
+    probabilidad = float(model.predict_proba([valores])[0][1])
     decision = decidir(probabilidad)
 
     return PrediccionSalida(probabilidad_impago=probabilidad, decision=decision)
